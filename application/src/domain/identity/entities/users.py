@@ -20,3 +20,9 @@ class UserReadEntity(UserBaseEntity):
 
     class Config:
         from_attributes = True
+
+
+class UserSearchFiltersEntity(UserBaseEntity):
+    last_seen_pk: int | None
+    limit: int = 100
+    like: bool = True
