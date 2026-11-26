@@ -1,8 +1,22 @@
-from dataclasses import dataclass
+from pydantic import BaseModel, EmailStr
 
 from src.domain.identity.entities.users_statuses import UserStatus
 
-@dataclass(frozen=True)
-class UserBaseEntity:
-    email: str
-    status: UserStatus = UserStatus.PENDING
+
+class UserBaseEntity(BaseModel):
+    email: EmailStr
+
+
+class UserRegisterEntity(UserBaseEntity):
+    password: str
+
+
+class UserLoginEntity(UserRegisterEntity):
+    pass
+
+
+class UserReadEntity(UserBaseEntity):
+    status: UserStatus
+
+    class Config:
+        from_attributes = True
