@@ -3,7 +3,7 @@ from typing import Self
 from sqlalchemy.ext.asyncio import async_sessionmaker, AsyncSession
 
 
-class BaseUnitOfWork:
+class UnitOfWork:
     def __init__(self, session_maker: async_sessionmaker[AsyncSession]):
         self.session_maker = session_maker
         self.session: AsyncSession | None = None
