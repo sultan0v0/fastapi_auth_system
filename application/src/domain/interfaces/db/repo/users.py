@@ -1,10 +1,10 @@
 from collections.abc import Sequence, Mapping
-from typing import Any
+from typing import Any, Protocol
 
 from src.infrastructure.db.models.users import UsersORM
 
 
-class ISQLAlchemyUsersRepository:
+class ISQLAlchemyUsersRepository(Protocol):
 
     async def get_users(self, filters: Mapping[str, Any]) -> Sequence[UsersORM]:
         ...
