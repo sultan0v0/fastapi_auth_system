@@ -27,6 +27,7 @@ class ProfilesORM(Base, TimeStampMixin):
     )
     timezone: Mapped[str] = mapped_column(
         String(),
+        nullable=True
     )
     is_public: Mapped[bool] = mapped_column(
         Boolean(), default=True
