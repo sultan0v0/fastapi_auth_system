@@ -9,6 +9,8 @@ class Settings(BaseSettings):
         env_file=str(BASE_DIR / ".env"),
         extra="ignore",
     )
+    DB_URL: str | None = None
+    REDIS_URL: str | None = None
 
 
 settings = Settings()
