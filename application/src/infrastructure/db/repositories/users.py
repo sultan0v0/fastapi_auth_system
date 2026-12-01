@@ -6,11 +6,12 @@ from sqlalchemy import select, insert, update, delete
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.infrastructure.db.models.users import UsersORM
+from src.infrastructure.utils.holder import Holder
 
 
 class SQLAlchemyUsersRepository:
-    def __init__(self, session: AsyncSession):
-        self._session = session
+    def __init__(self, holder: Holder):
+        self._holder = holder
         self._model = UsersORM
 
     async def get_users(self, filters: Mapping[str, Any]) -> Sequence[UsersORM]:
@@ -25,12 +26,12 @@ class SQLAlchemyUsersRepository:
             stmt = stmt.where(self._model.email.like(filters["email"].lower() + "%"))
 
         stmt = stmt.order_by(self._model.pk.desc())
-        result = await self._session.execute(stmt)
+        result = await self._holder.session.execute(stmt)
         return result.scalars().all()
 
     async def create_user(self, data: Mapping[str, Any]) -> int:
         stmt = insert(self._model).values(**data).returning(self._model.pk)
-        result = await self._session.execute(stmt)
+        result = await self._holder.session.execute(stmt)
         return result.scalar_one_or_none() or 0
 
     async def update_user(self, data: Mapping[str, Any], pk: int) -> None:
@@ -39,9 +40,9 @@ class SQLAlchemyUsersRepository:
             .where(self._model.pk == pk)
             .values(**data)
         )
-        await self._session.execute(stmt)
+        await self._holder.session.execute(stmt)
 
     async def delete_user(self, pk: int) -> bool:
         stmt = delete(self._model).where(self._model.pk == pk)
-        result = await self._session.execute(stmt)
+        result = await self._holder.session.execute(stmt)
         return result.rowcount>0
